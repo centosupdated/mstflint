@@ -1,10 +1,10 @@
 Name:		mstflint
 Summary:	Mellanox firmware burning tool
 Version:	1.4
-Release:	6%{?dist}
+Release:	7%{?dist}
 License:	GPLv2+ or BSD
 Group:		Applications/System
-Source:		http://www.openfabrics.org/downloads/%{name}/%{name}-%{version}-1.18.g1adcfbf.tar.gz
+Source:		http://www.openfabrics.org/downloads/%{name}/%{name}-%{version}-1.19.redhat.tar.gz
 Url:		http://www.openfabrics.org
 BuildRoot:	%{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 BuildRequires:	libstdc++-devel, zlib-devel
@@ -40,6 +40,10 @@ rm -rf ${RPM_BUILD_ROOT}
 %_bindir/*
 
 %changelog
+* Fri Jan 13 2012 Doug Ledford <dledford@redhat.com> - 1.4-7
+- The upstream tarball as provided is broken.  Clean up the tarball so
+  the package builds properly
+
 * Fri Jan 06 2012 Doug Ledford <dledford@redhat.com> - 1.4-6
 - Initial import into Fedora
 

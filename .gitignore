@@ -12,3 +12,4 @@ noarch/
 .build*.log
 /mstflint-1.4/
 /mstflint-1.4-1.18.g1adcfbf.tar.gz
+/mstflint-1.4-1.19.redhat.tar.gz
