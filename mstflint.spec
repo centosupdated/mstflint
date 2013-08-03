@@ -1,7 +1,7 @@
 Name:		mstflint
 Summary:	Mellanox firmware burning tool
 Version:	1.4
-Release:	9%{?dist}
+Release:	10%{?dist}
 License:	GPLv2+ or BSD
 Group:		Applications/System
 Source:		http://www.openfabrics.org/downloads/%{name}/%{name}-%{version}-1.19.redhat.tar.gz
@@ -40,6 +40,9 @@ rm -rf ${RPM_BUILD_ROOT}
 %_bindir/*
 
 %changelog
+* Sat Aug 03 2013 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 1.4-10
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_20_Mass_Rebuild
+
 * Thu Feb 14 2013 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 1.4-9
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_19_Mass_Rebuild
 
