@@ -1,10 +1,10 @@
 Name:		mstflint
 Summary:	Mellanox firmware burning tool
-Version:	1.4
-Release:	10%{?dist}
+Version:	3.0
+Release:	0.5.gff93670.1%{?dist}
 License:	GPLv2+ or BSD
 Group:		Applications/System
-Source:		http://www.openfabrics.org/downloads/%{name}/%{name}-%{version}-1.19.redhat.tar.gz
+Source:		http://www.openfabrics.org/downloads/%{name}/%{name}-%{version}-0.5.gff93670.tar.gz
 Url:		http://www.openfabrics.org
 BuildRoot:	%{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 BuildRequires:	libstdc++-devel, zlib-devel
@@ -24,15 +24,14 @@ export CFLAGS="$RPM_OPT_FLAGS"
 make
 
 %install
-rm -rf ${RPM_BUILD_ROOT}
-install -D -m 0755 mstmread $RPM_BUILD_ROOT%{_bindir}/mstmread
-install -D -m 0755 mstmwrite $RPM_BUILD_ROOT%{_bindir}/mstmwrite
-install -D -m 0755 mstflint $RPM_BUILD_ROOT%{_bindir}/mstflint
-install -D -m 0755 mstregdump $RPM_BUILD_ROOT%{_bindir}/mstregdump
-install -D -m 0755 mstvpd $RPM_BUILD_ROOT%{_bindir}/mstvpd
+rm -rf %{buildroot}
+make DESTDIR=%{buildroot} install
+# Remove the devel files that we don't ship
+rm -fr %{buildroot}%{_includedir}
+rm -fr %{buildroot}%{_datadir}
 
 %clean
-rm -rf ${RPM_BUILD_ROOT}
+rm -rf %{buildroot}
 
 %files
 %defattr(-, root, root)
@@ -40,6 +39,9 @@ rm -rf ${RPM_BUILD_ROOT}
 %_bindir/*
 
 %changelog
+* Fri Aug 09 2013 Doug Ledford <dledford@redhat.com> - 3.0-0.5.gff93670.1
+- Update to latest upstream version, which include ConnectIB support
+
 * Sat Aug 03 2013 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 1.4-10
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_20_Mass_Rebuild
 
