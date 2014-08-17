@@ -1,7 +1,7 @@
 Name:		mstflint
 Summary:	Mellanox firmware burning tool
 Version:	3.0
-Release:	0.8.g6961daa.1%{?dist}
+Release:	0.9.g6961daa.1%{?dist}
 License:	GPLv2+ or BSD
 Group:		Applications/System
 Source:		http://www.openfabrics.org/downloads/%{name}/%{name}-%{version}-0.6.g6961daa.tar.gz
@@ -35,6 +35,9 @@ rm -fr %{buildroot}%{_datadir}
 %_bindir/*
 
 %changelog
+* Sun Aug 17 2014 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 3.0-0.9.g6961daa.1
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_21_22_Mass_Rebuild
+
 * Fri Jun 20 2014 Yaakov Selkowitz <yselkowi@redhat.com> - 3.0-0.8.g6961daa.1
 - Fix FTBFS with -Werror=format-security (#1037207, #1106248)
 - ExcludeArch: %%arm aarch64
