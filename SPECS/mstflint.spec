@@ -1,10 +1,10 @@
 Name:		mstflint
 Summary:	Mellanox firmware burning tool
-Version:	3.7.1
+Version:	4.0.1
 Release:	1%{?dist}
 License:	GPLv2+ or BSD
 Group:		Applications/System
-Source:		http://www.openfabrics.org/downloads/%{name}/%{name}-%{version}-1.22.g4354a45.tar.gz
+Source:		https://www.openfabrics.org/downloads/%{name}/%{name}-%{version}-1.42.g0d3b372.tar.gz
 Url:		http://www.openfabrics.org
 BuildRoot:	%{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 BuildRequires:	libstdc++-devel, zlib-devel, libibmad-devel
@@ -39,6 +39,10 @@ rm -rf %{buildroot}
 %_bindir/*
 
 %changelog
+* Mon Jun 22 2015 Michal Schmidt <mschmidt@redhat.com> - 4.0.1-1
+- Update to latest upstream release.
+- Related: bz1164542
+
 * Fri Oct 17 2014 Doug Ledford <dledford@redhat.com> - 3.7.1-1
 - Update to latest upstream release for added arch support
 - Related: bz1055716
