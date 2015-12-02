@@ -8,7 +8,7 @@ Source:		https://www.openfabrics.org/downloads/%{name}/%{name}-%{version}-1.46.g
 Url:		https://www.openfabrics.org
 BuildRequires:	libstdc++-devel, zlib-devel, libibmad-devel
 Obsoletes:	openib-mstflint <= 1.4 openib-tvflash <= 0.9.2 tvflash <= 0.9.0
-ExcludeArch:	s390
+ExcludeArch:	s390  %{arm}
 
 %description
 This package contains a burning tool for Mellanox manufactured HCA cards.
