@@ -1,15 +1,14 @@
 Name:		mstflint
 Summary:	Mellanox firmware burning tool
-Version:	3.0
-Release:	0.11.g6961daa.1%{?dist}
+Version:	4.1.0
+Release:	0.46.gb1cdaf7.1%{?dist}
 License:	GPLv2+ or BSD
 Group:		Applications/System
-Source:		http://www.openfabrics.org/downloads/%{name}/%{name}-%{version}-0.6.g6961daa.tar.gz
-Patch0:		mstflint-3.0-format-security.patch
-Url:		http://www.openfabrics.org
+Source:		https://www.openfabrics.org/downloads/%{name}/%{name}-%{version}-1.46.gb1cdaf7.tar.gz
+Url:		https://www.openfabrics.org
 BuildRequires:	libstdc++-devel, zlib-devel
 Obsoletes:	openib-mstflint <= 1.4 openib-tvflash <= 0.9.2 tvflash <= 0.9.0
-ExcludeArch:	s390 s390x %{arm} aarch64
+ExcludeArch:	s390
 
 %description
 This package contains a burning tool for Mellanox manufactured HCA cards.
@@ -17,7 +16,6 @@ It also provides access to the relevant source code.
 
 %prep
 %setup -q
-%patch0 -p1
 
 %build
 export CFLAGS="$RPM_OPT_FLAGS"
@@ -29,12 +27,17 @@ make DESTDIR=%{buildroot} install
 # Remove the devel files that we don't ship
 rm -fr %{buildroot}%{_includedir}
 rm -fr %{buildroot}%{_datadir}
+rm -fr %{buildroot}%{_libdir}
 
 %files
 %doc README
 %_bindir/*
 
 %changelog
+* Wed Dec 02 2015 Doug Ledford <dledford@redhat.com> - 4.1.0-0.46.gb1cdaf7.1
+- Update to latest upstream sources (enables ConnectX-4 support)
+- Drop patch that no longer applies
+
 * Wed Jun 17 2015 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 3.0-0.11.g6961daa.1
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_23_Mass_Rebuild
 
