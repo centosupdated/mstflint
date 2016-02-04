@@ -1,7 +1,7 @@
 Name:		mstflint
 Summary:	Mellanox firmware burning tool
 Version:	4.1.0
-Release:	0.46.gb1cdaf7.1%{?dist}
+Release:	0.47.gb1cdaf7.1%{?dist}
 License:	GPLv2+ or BSD
 Group:		Applications/System
 Source:		https://www.openfabrics.org/downloads/%{name}/%{name}-%{version}-1.46.gb1cdaf7.tar.gz
@@ -34,6 +34,9 @@ rm -fr %{buildroot}%{_libdir}
 %_bindir/*
 
 %changelog
+* Thu Feb 04 2016 Fedora Release Engineering <releng@fedoraproject.org> - 4.1.0-0.47.gb1cdaf7.1
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_24_Mass_Rebuild
+
 * Wed Dec 02 2015 Doug Ledford <dledford@redhat.com> - 4.1.0-0.46.gb1cdaf7.1
 - Update to latest upstream sources (enables ConnectX-4 support)
 - Drop patch that no longer applies
