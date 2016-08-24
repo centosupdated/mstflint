@@ -1,10 +1,10 @@
 Name:		mstflint
 Summary:	Mellanox firmware burning tool
-Version:	4.3.0
-Release:	1.49.g9b9af70.1%{?dist}
+Version:	4.4.0
+Release:	1.12.gd1edd58.1%{?dist}
 License:	GPLv2+ or BSD
 Group:		Applications/System
-Source:		https://www.openfabrics.org/downloads/%{name}/%{name}-%{version}-1.49.g9b9af70.tar.gz
+Source:		https://www.openfabrics.org/downloads/%{name}/%{name}-%{version}-1.12.gd1edd58.tar.gz
 Url:		https://www.openfabrics.org
 BuildRequires:	libstdc++-devel
 BuildRequires:	zlib-devel
@@ -39,6 +39,9 @@ rm -fr %{buildroot}%{_libdir}
 %_bindir/*
 
 %changelog
+* Wed Aug 24 2016 Honggang Li <honli@redhat.com> - 4.4.0-1.12.gd1edd58.1
+- Rebase to latest upstream release 4.4.0-1.12.gd1edd58 (bz1369683).
+
 * Fri Apr  8 2016 Honggang Li <honli@redhat.com> - 4.3.0-1.49.g9b9af70.1
 - Rebase to latest upstream version 4.3.0-1.49.g9b9af70.
 
