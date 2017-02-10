@@ -1,7 +1,7 @@
 Name:		mstflint
 Summary:	Mellanox firmware burning tool
 Version:	4.4.0
-Release:	1.12.gd1edd58.1%{?dist}
+Release:	2.12.gd1edd58.1%{?dist}
 License:	GPLv2+ or BSD
 Group:		Applications/System
 Source:		https://www.openfabrics.org/downloads/%{name}/%{name}-%{version}-1.12.gd1edd58.tar.gz
@@ -39,6 +39,9 @@ rm -fr %{buildroot}%{_libdir}
 %_bindir/*
 
 %changelog
+* Fri Feb 10 2017 Fedora Release Engineering <releng@fedoraproject.org> - 4.4.0-2.12.gd1edd58.1
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_26_Mass_Rebuild
+
 * Wed Aug 24 2016 Honggang Li <honli@redhat.com> - 4.4.0-1.12.gd1edd58.1
 - Rebase to latest upstream release 4.4.0-1.12.gd1edd58 (bz1369683).
 
