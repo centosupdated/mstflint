@@ -1,11 +1,12 @@
 Name:		mstflint
 Summary:	Mellanox firmware burning tool
-Version:	4.4.0
-Release:	2.12.gd1edd58.1%{?dist}
+Version:	4.6.0
+Release:	1%{?dist}
 License:	GPLv2+ or BSD
 Group:		Applications/System
-Source:		https://www.openfabrics.org/downloads/%{name}/%{name}-%{version}-1.12.gd1edd58.tar.gz
-Url:		https://www.openfabrics.org
+Source: 	https://github.com/Mellanox/%{name}/releases/download/v4.6.0-1/%{name}-%{version}.tar.gz
+Patch1: 	0001-Extend-buffer-for-a-few-arrays.patch
+Url:		https://github.com/Mellanox/mstflint
 BuildRequires:	libstdc++-devel
 BuildRequires:	zlib-devel
 BuildRequires:	libibmad-devel >= 1.3.12
@@ -18,12 +19,13 @@ It also provides access to the relevant source code.
 
 %prep
 %setup -q
+%patch1 -p1
 find . -type f -iname '*.[ch]' -exec chmod a-x '{}' ';'
 find . -type f -iname '*.cpp' -exec chmod a-x '{}' ';'
 
 %build
-export CFLAGS="$RPM_OPT_FLAGS"
-export CXXFLAGS="$RPM_OPT_FLAGS -std=gnu++98 -Wno-c++11-compat"
+export CFLAGS="$RPM_OPT_FLAGS -Wno-implicit-fallthrough"
+export CXXFLAGS="$RPM_OPT_FLAGS -std=gnu++98 -Wno-c++11-compat -Wno-implicit-fallthrough"
 %configure
 make
 
@@ -39,6 +41,11 @@ rm -fr %{buildroot}%{_libdir}
 %_bindir/*
 
 %changelog
+* Wed Feb 22 2017 Honggang Li <honli@redhat.com> - 4.6.0-1
+- Rebase to latest upstream release 4.6.0.
+- Update mstflint package from github.
+- Resolves: bz1423970
+
 * Fri Feb 10 2017 Fedora Release Engineering <releng@fedoraproject.org> - 4.4.0-2.12.gd1edd58.1
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_26_Mass_Rebuild
 
