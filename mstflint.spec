@@ -1,48 +1,56 @@
 Name:		mstflint
 Summary:	Mellanox firmware burning tool
-Version:	4.6.0
-Release:	4%{?dist}
+Version:	4.8.0
+Release:	3%{?dist}
 License:	GPLv2+ or BSD
 Group:		Applications/System
-Source: 	https://github.com/Mellanox/%{name}/releases/download/v4.6.0-1/%{name}-%{version}.tar.gz
+Source: 	https://github.com/Mellanox/%{name}/files/1457191/%{name}-%{version}.tar.gz
 Patch1: 	0001-Extend-buffer-for-a-few-arrays.patch
+Patch2: 	0001-Return-zero-when-fread-reach-the-end-of-vpd-file.patch
 Url:		https://github.com/Mellanox/mstflint
-BuildRequires:	libstdc++-devel
-BuildRequires:	zlib-devel
-BuildRequires:	libibmad-devel >= 1.3.12
+BuildRequires:	libstdc++-devel, zlib-devel, libibmad-devel, gcc-c++
+BuildRequires:  libcurl-devel, boost-devel, libxml2-devel, openssl-devel
 Obsoletes:	openib-mstflint <= 1.4 openib-tvflash <= 0.9.2 tvflash <= 0.9.0
-ExcludeArch:	s390  %{arm}
+ExcludeArch:	s390 s390x %{arm}
 
 %description
-This package contains a burning tool for Mellanox manufactured HCA cards.
-It also provides access to the relevant source code.
+This package contains firmware update tool, vpd dump and register dump tools
+for network adapters based on Mellanox Technologies chips.
 
 %prep
 %setup -q
 %patch1 -p1
+%patch2 -p1
 find . -type f -iname '*.[ch]' -exec chmod a-x '{}' ';'
 find . -type f -iname '*.cpp' -exec chmod a-x '{}' ';'
 
 %build
-export CFLAGS="$RPM_OPT_FLAGS -Wno-implicit-fallthrough"
-export CXXFLAGS="$RPM_OPT_FLAGS -std=gnu++98 -Wno-c++11-compat -Wno-implicit-fallthrough"
-%configure
-make
+export CFLAGS="$RPM_OPT_FLAGS"
+export CXXFLAGS="$RPM_OPT_FLAGS -std=gnu++98 -Wno-c++11-compat"
+%configure --enable-fw-mgr
+%make_build
 
 %install
 make DESTDIR=%{buildroot} install
 # Remove the devel files that we don't ship
 rm -fr %{buildroot}%{_includedir}
-rm -fr %{buildroot}%{_libdir}
+find %{buildroot} -type f -name '*.la' -delete
+find %{buildroot} -type f -name libmtcr_ul.a -delete
 
 %files
 %doc README
 %_bindir/*
+%{_sysconfdir}/mstflint
+%{_libdir}/mstflint
 
 %{_datadir}/mstflint
 %{_mandir}/man1/*
 
 %changelog
+* Fri Dec 15 2017 Honggang Li <honli@redhat.com> - 4.8.0-3
+- Rebase mstflint to latest upstream release v4.8.0-2
+- Resolves: bz1526293
+
 * Thu Aug 03 2017 Fedora Release Engineering <releng@fedoraproject.org> - 4.6.0-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_27_Binutils_Mass_Rebuild
 
