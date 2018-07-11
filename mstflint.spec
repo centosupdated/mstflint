@@ -1,14 +1,12 @@
 Name:		mstflint
 Summary:	Mellanox firmware burning tool
-Version:	4.8.0
-Release:	5%{?dist}
+Version:	4.10.0
+Release:	1%{?dist}
 License:	GPLv2+ or BSD
 Group:		Applications/System
 Source: 	https://github.com/Mellanox/%{name}/files/1457191/%{name}-%{version}.tar.gz
-Patch1: 	0001-Extend-buffer-for-a-few-arrays.patch
-Patch2: 	0001-Return-zero-when-fread-reach-the-end-of-vpd-file.patch
 Url:		https://github.com/Mellanox/mstflint
-BuildRequires:	libstdc++-devel, zlib-devel, libibmad-devel, gcc-c++
+BuildRequires:	libstdc++-devel, zlib-devel, libibmad-devel, gcc-c++, gcc
 BuildRequires:  libcurl-devel, boost-devel, libxml2-devel, openssl-devel
 Obsoletes:	openib-mstflint <= 1.4 openib-tvflash <= 0.9.2 tvflash <= 0.9.0
 ExcludeArch:	s390 s390x %{arm}
@@ -19,14 +17,12 @@ for network adapters based on Mellanox Technologies chips.
 
 %prep
 %setup -q
-%patch1 -p1
-%patch2 -p1
 find . -type f -iname '*.[ch]' -exec chmod a-x '{}' ';'
 find . -type f -iname '*.cpp' -exec chmod a-x '{}' ';'
 
 %build
 export CFLAGS="$RPM_OPT_FLAGS"
-export CXXFLAGS="$RPM_OPT_FLAGS -std=gnu++98 -Wno-c++11-compat"
+export CXXFLAGS="$RPM_OPT_FLAGS"
 %configure --enable-fw-mgr
 %make_build
 
@@ -47,6 +43,10 @@ find %{buildroot} -type f -name libmtcr_ul.a -delete
 %{_mandir}/man1/*
 
 %changelog
+* Tue Jul 10 2018 Honggang Li <honli@redhat.com> - 4.10.0-1
+- Rebase to latest upstream release v4.10.0-1
+- Resolves: bz1550400
+
 * Thu Feb 08 2018 Fedora Release Engineering <releng@fedoraproject.org> - 4.8.0-5
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_28_Mass_Rebuild
 
