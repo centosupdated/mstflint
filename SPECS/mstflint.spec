@@ -1,14 +1,14 @@
 Name:		mstflint
 Summary:	Mellanox firmware burning tool
-Version:	4.8.0
+Version:	4.9.0
 Release:	3%{?dist}
 License:	GPLv2+ or BSD
 Group:		Applications/System
-Source: 	https://github.com/Mellanox/%{name}/files/1457191/%{name}-%{version}.tar.gz
-Patch1: 	0001-Extend-buffer-for-a-few-arrays.patch
-Patch2: 	0001-Return-zero-when-fread-reach-the-end-of-vpd-file.patch
+# Source downloaded from https://github.com/Mellanox/%{name}/releases/download/v%{version}-3/%{name}-%{version}.tar.gz
+# Rename it as mstflint-4.9.0-3.tar.gz
+Source: 	mstflint-4.9.0-3.tar.gz
 Url:		https://github.com/Mellanox/mstflint
-BuildRequires:	libstdc++-devel, zlib-devel, libibmad-devel
+BuildRequires:	libstdc++-devel, zlib-devel, libibmad-devel, rdma-core-devel
 BuildRequires:  libcurl-devel, boost-devel, libxml2-devel, openssl-devel
 Obsoletes:	openib-mstflint <= 1.4 openib-tvflash <= 0.9.2 tvflash <= 0.9.0
 ExcludeArch:	s390 s390x
@@ -19,8 +19,6 @@ for network adapters based on Mellanox Technologies chips.
 
 %prep
 %setup -q
-%patch1 -p1
-%patch2 -p1
 find . -type f -iname '*.[ch]' -exec chmod a-x '{}' ';'
 find . -type f -iname '*.cpp' -exec chmod a-x '{}' ';'
 
@@ -47,6 +45,14 @@ find %{buildroot} -type f -name libmtcr_ul.a -delete
 %{_mandir}/man1/*
 
 %changelog
+* Sun May  6 2018 Honggang Li <honli@redhat.com> - 4.9.0-3
+- Rebase to latest upstream release v4.9.0-3
+- Resolves: bz1541740
+
+* Tue Apr 17 2018 Honggang Li <honli@redhat.com> - 4.9.0-1
+- Rebase to latest upstream release v4.9.0-1
+- Resolves: bz1541740, bz1541489
+
 * Thu Dec  7 2017 Honggang Li <honli@redhat.com> - 4.8.0-3
 - Fixes mstvpd for mlx5 devices
 - Resolves: bz1515993
