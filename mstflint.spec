@@ -3,7 +3,6 @@ Summary:	Mellanox firmware burning tool
 Version:	4.10.0
 Release:	3%{?dist}
 License:	GPLv2+ or BSD
-Group:		Applications/System
 Source: 	https://github.com/Mellanox/%{name}/files/1457191/%{name}-%{version}.tar.gz
 Url:		https://github.com/Mellanox/mstflint
 BuildRequires:	libstdc++-devel, zlib-devel, libibmad-devel, gcc-c++, gcc
