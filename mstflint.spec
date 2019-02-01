@@ -1,14 +1,23 @@
+%global __remake_config 1
+
 Name:		mstflint
 Summary:	Mellanox firmware burning tool
-Version:	4.10.0
-Release:	4%{?dist}
+Version:	4.11.0
+Release:	2%{?dist}
 License:	GPLv2+ or BSD
-Source: 	https://github.com/Mellanox/%{name}/files/1457191/%{name}-%{version}.tar.gz
+Source: 	https://github.com/Mellanox/mstflint/releases/download/v4.11.0-2/mstflint-4.11.0-2.tar.gz
+Patch1: 	extend-buffer.patch
+Patch2: 	add-default-link-flags-for-shared-libraries.patch
+Patch3: 	0001-Fix-shebang-for-python-scripts.patch
 Url:		https://github.com/Mellanox/mstflint
 BuildRequires:	libstdc++-devel, zlib-devel, libibmad-devel, gcc-c++, gcc
 BuildRequires:  libcurl-devel, boost-devel, libxml2-devel, openssl-devel
+%if %{__remake_config}
+BuildRequires:  libtool, autoconf, automake
+%endif
 Obsoletes:	openib-mstflint <= 1.4 openib-tvflash <= 0.9.2 tvflash <= 0.9.0
 ExcludeArch:	s390 s390x %{arm}
+Requires:	python3
 
 %description
 This package contains firmware update tool, vpd dump and register dump tools
@@ -16,12 +25,18 @@ for network adapters based on Mellanox Technologies chips.
 
 %prep
 %setup -q
+%patch1 -p1
+%patch2 -p1
+%patch3 -p1
 find . -type f -iname '*.[ch]' -exec chmod a-x '{}' ';'
 find . -type f -iname '*.cpp' -exec chmod a-x '{}' ';'
 
 %build
 export CFLAGS="$RPM_OPT_FLAGS"
 export CXXFLAGS="$RPM_OPT_FLAGS"
+%if %{__remake_config}
+./autogen.sh
+%endif
 %configure --enable-fw-mgr
 %make_build
 
@@ -30,7 +45,7 @@ make DESTDIR=%{buildroot} install
 # Remove the devel files that we don't ship
 rm -fr %{buildroot}%{_includedir}
 find %{buildroot} -type f -name '*.la' -delete
-find %{buildroot} -type f -name libmtcr_ul.a -delete
+find %{buildroot} -type f -name '*.a' -delete
 
 %files
 %doc README
@@ -42,6 +57,10 @@ find %{buildroot} -type f -name libmtcr_ul.a -delete
 %{_mandir}/man1/*
 
 %changelog
+* Fri Feb  1 2019 Honggang Li <honli@redhat.com> - 4.11.0-2
+- Rebase mstflint to latest upstream release v4.11.0-2
+- Resolves: bz1671710
+
 * Fri Feb 01 2019 Fedora Release Engineering <releng@fedoraproject.org> - 4.10.0-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_30_Mass_Rebuild
 
