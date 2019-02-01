@@ -1,7 +1,7 @@
 Name:		mstflint
 Summary:	Mellanox firmware burning tool
 Version:	4.10.0
-Release:	3%{?dist}
+Release:	4%{?dist}
 License:	GPLv2+ or BSD
 Source: 	https://github.com/Mellanox/%{name}/files/1457191/%{name}-%{version}.tar.gz
 Url:		https://github.com/Mellanox/mstflint
@@ -42,6 +42,9 @@ find %{buildroot} -type f -name libmtcr_ul.a -delete
 %{_mandir}/man1/*
 
 %changelog
+* Fri Feb 01 2019 Fedora Release Engineering <releng@fedoraproject.org> - 4.10.0-4
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_30_Mass_Rebuild
+
 * Fri Jan 25 2019 Jonathan Wakely <jwakely@redhat.com> - 4.10.0-3
 - Rebuilt for Boost 1.69
 
