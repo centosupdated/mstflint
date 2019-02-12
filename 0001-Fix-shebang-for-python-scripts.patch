@@ -1,6 +1,6 @@
-From f12533225483f8c9bdc0d1ef7e7a04214571fab2 Mon Sep 17 00:00:00 2001
+From f355d4902890e5b4db15b87903a299697764bc8a Mon Sep 17 00:00:00 2001
 From: Honggang Li <honli@redhat.com>
-Date: Fri, 1 Feb 2019 04:07:13 -0500
+Date: Fri, 8 Feb 2019 21:26:39 -0500
 Subject: [PATCH] Fix shebang for python scripts
 
 rhel-8 does not support python2. User '#!/usr/bin/python3' for all
@@ -75,7 +75,7 @@ index 4971b00..1f34925 100755
  # Copyright (c) 2004-2010 Mellanox Technologies LTD. All rights reserved.
  #
 diff --git a/small_utils/mlxfwresetlib/mlxfwreset_status_checker.py b/small_utils/mlxfwresetlib/mlxfwreset_status_checker.py
-index 36b82ff..6587e6a 100755
+index 1d614ac..153c87b 100755
 --- a/small_utils/mlxfwresetlib/mlxfwreset_status_checker.py
 +++ b/small_utils/mlxfwresetlib/mlxfwreset_status_checker.py
 @@ -1,4 +1,4 @@
@@ -115,5 +115,5 @@ index 6d45200..f764de3 100755
  # Copyright (c) 2004-2010 Mellanox Technologies LTD. All rights reserved.
  #
 -- 
-2.18.1
+2.20.1
 

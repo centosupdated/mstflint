@@ -3,12 +3,15 @@
 Name:		mstflint
 Summary:	Mellanox firmware burning tool
 Version:	4.11.0
-Release:	2%{?dist}
+Release:	3%{?dist}
 License:	GPLv2+ or BSD
-Source: 	https://github.com/Mellanox/mstflint/releases/download/v4.11.0-2/mstflint-4.11.0-2.tar.gz
-Patch1: 	extend-buffer.patch
-Patch2: 	add-default-link-flags-for-shared-libraries.patch
-Patch3: 	0001-Fix-shebang-for-python-scripts.patch
+Group:		Applications/System
+Source: 	https://github.com/Mellanox/mstflint/releases/download/v4.11.0-3/mstflint-4.11.0-3.tar.gz
+Patch1: 	convert-format-for-mlxfwreset_status_checker.patch
+Patch2: 	0001-Fix-shebang-for-python-scripts.patch
+Patch3: 	extend-buffer.patch
+Patch4: 	add-default-link-flags-for-shared-libraries.patch
+Patch6: 	replace-mlxfwreset-with-mstfwreset-in-mstflint-message.patch
 Url:		https://github.com/Mellanox/mstflint
 BuildRequires:	libstdc++-devel, zlib-devel, libibmad-devel, gcc-c++, gcc
 BuildRequires:  libcurl-devel, boost-devel, libxml2-devel, openssl-devel
@@ -28,12 +31,12 @@ for network adapters based on Mellanox Technologies chips.
 %patch1 -p1
 %patch2 -p1
 %patch3 -p1
+%patch4 -p1
+%patch6 -p1
 find . -type f -iname '*.[ch]' -exec chmod a-x '{}' ';'
 find . -type f -iname '*.cpp' -exec chmod a-x '{}' ';'
 
 %build
-export CFLAGS="$RPM_OPT_FLAGS"
-export CXXFLAGS="$RPM_OPT_FLAGS"
 %if %{__remake_config}
 ./autogen.sh
 %endif
@@ -46,6 +49,15 @@ make DESTDIR=%{buildroot} install
 rm -fr %{buildroot}%{_includedir}
 find %{buildroot} -type f -name '*.la' -delete
 find %{buildroot} -type f -name '*.a' -delete
+# python scripts with shebang should be installed as executable
+find %{buildroot} -type f -name  test.py -exec chmod -v a+x '{}' ';'
+find %{buildroot} -type f -name  mstfwreset.py -exec chmod -v a+x '{}' ';'
+find %{buildroot} -type f -name  mlxfwreset_mlnxdriver.py -exec chmod -v a+x '{}' ';'
+find %{buildroot} -type f -name  mlnx_peripheral_components.py -exec chmod -v a+x '{}' ';'
+find %{buildroot} -type f -name  mlxfwreset_status_checker.py -exec chmod -v a+x '{}' ';'
+find %{buildroot} -type f -name  mcra.py -exec chmod -v a+x '{}' ';'
+find %{buildroot} -type f -name  mlxfwreset_utils.py -exec chmod -v a+x '{}' ';'
+find %{buildroot} -type f -name  pci_device.py -exec chmod -v a+x '{}' ';'
 
 %files
 %doc README
@@ -57,6 +69,10 @@ find %{buildroot} -type f -name '*.a' -delete
 %{_mandir}/man1/*
 
 %changelog
+* Tue Feb 12 2019 Honggang Li <honli@redhat.com> - 4.11.0-3
+- Rebase mstflint to latest upstream release v4.11.0-3
+- Resolves: 1676338
+
 * Fri Feb  1 2019 Honggang Li <honli@redhat.com> - 4.11.0-2
 - Rebase mstflint to latest upstream release v4.11.0-2
 - Resolves: bz1671710
