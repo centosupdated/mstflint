@@ -3,7 +3,7 @@
 Name:		mstflint
 Summary:	Mellanox firmware burning tool
 Version:	4.11.0
-Release:	3%{?dist}
+Release:	4%{?dist}
 License:	GPLv2+ or BSD
 Group:		Applications/System
 Source: 	https://github.com/Mellanox/mstflint/releases/download/v4.11.0-3/mstflint-4.11.0-3.tar.gz
@@ -11,6 +11,7 @@ Patch1: 	convert-format-for-mlxfwreset_status_checker.patch
 Patch2: 	0001-Fix-shebang-for-python-scripts.patch
 Patch3: 	extend-buffer.patch
 Patch4: 	add-default-link-flags-for-shared-libraries.patch
+Patch5: 	0001-mstflint-crash-when-compiled-with-CXXFLAGS-Wp-D_GLIB.patch
 Patch6: 	replace-mlxfwreset-with-mstfwreset-in-mstflint-message.patch
 Url:		https://github.com/Mellanox/mstflint
 BuildRequires:	libstdc++-devel, zlib-devel, libibmad-devel, gcc-c++, gcc
@@ -32,6 +33,7 @@ for network adapters based on Mellanox Technologies chips.
 %patch2 -p1
 %patch3 -p1
 %patch4 -p1
+%patch5 -p1
 %patch6 -p1
 find . -type f -iname '*.[ch]' -exec chmod a-x '{}' ';'
 find . -type f -iname '*.cpp' -exec chmod a-x '{}' ';'
@@ -69,6 +71,10 @@ find %{buildroot} -type f -name  pci_device.py -exec chmod -v a+x '{}' ';'
 %{_mandir}/man1/*
 
 %changelog
+* Fri Feb 22 2019 Honggang Li <honli@redhat.com> - 4.11.0-4
+- Fix mstflint segment fault issue for ConnectX-5 HCA
+- Resolves: 1679844
+
 * Tue Feb 12 2019 Honggang Li <honli@redhat.com> - 4.11.0-3
 - Rebase mstflint to latest upstream release v4.11.0-3
 - Resolves: 1676338
