@@ -2,11 +2,11 @@
 
 Name:		mstflint
 Summary:	Mellanox firmware burning tool
-Version:	4.13.0
+Version:	4.13.1
 Release:	1%{?dist}
 License:	GPLv2+ or BSD
 Group:		Applications/System
-Source: 	https://github.com/Mellanox/mstflint/releases/download/v4.13.0-1/mstflint-4.13.0-1.tar.gz
+Source: 	https://github.com/Mellanox/mstflint/releases/download/v4.13.1-1/mstflint-4.13.1-1.tar.gz
 Patch3: 	extend-buffer.patch
 Patch4: 	add-default-link-flags-for-shared-libraries.patch
 Patch6: 	replace-mlxfwreset-with-mstfwreset-in-mstflint-message.patch
@@ -45,15 +45,6 @@ make DESTDIR=%{buildroot} install
 rm -fr %{buildroot}%{_includedir}
 find %{buildroot} -type f -name '*.la' -delete
 find %{buildroot} -type f -name '*.a' -delete
-# python scripts with shebang should be installed as executable
-find %{buildroot} -type f -name  test.py -exec chmod -v a+x '{}' ';'
-find %{buildroot} -type f -name  mstfwreset.py -exec chmod -v a+x '{}' ';'
-find %{buildroot} -type f -name  mlxfwreset_mlnxdriver.py -exec chmod -v a+x '{}' ';'
-find %{buildroot} -type f -name  mlnx_peripheral_components.py -exec chmod -v a+x '{}' ';'
-find %{buildroot} -type f -name  mlxfwreset_status_checker.py -exec chmod -v a+x '{}' ';'
-find %{buildroot} -type f -name  mcra.py -exec chmod -v a+x '{}' ';'
-find %{buildroot} -type f -name  mlxfwreset_utils.py -exec chmod -v a+x '{}' ';'
-find %{buildroot} -type f -name  pci_device.py -exec chmod -v a+x '{}' ';'
 
 %files
 %doc README
@@ -65,6 +56,9 @@ find %{buildroot} -type f -name  pci_device.py -exec chmod -v a+x '{}' ';'
 %{_mandir}/man1/*
 
 %changelog
+* Thu Oct 17 2019 Honggang Li <honli@redhat.com> - 4.13.1-1
+- Rebase mstflint to latest upstream release v4.13.1-1
+
 * Wed Oct 02 2019 Honggang Li <honli@redhat.com> - 4.13.0-1
 - Rebase mstflint to latest upstream release v4.13.0-1
 - Resolves: bz1758011
