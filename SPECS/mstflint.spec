@@ -2,16 +2,14 @@
 
 Name:		mstflint
 Summary:	Mellanox firmware burning tool
-Version:	4.11.0
-Release:	2%{?dist}
+Version:	4.12.0
+Release:	1%{?dist}
 License:	GPLv2+ or BSD
 Group:		Applications/System
-Source: 	https://github.com/Mellanox/mstflint/releases/download/v4.11.0-2/mstflint-4.11.0-2.tar.gz
-Patch1: 	convert-format-for-mlxfwreset_status_checker.patch
+Source: 	https://github.com/Mellanox/mstflint/releases/download/v4.12.0-1/mstflint-4.12.0-1.tar.gz
 Patch2: 	0001-Fix-shebang-for-python-scripts.patch
 Patch3: 	extend-buffer.patch
 Patch4: 	add-default-link-flags-for-shared-libraries.patch
-Patch5: 	0001-mstflint-crash-when-compiled-with-CXXFLAGS-Wp-D_GLIB.patch
 Patch6: 	replace-mlxfwreset-with-mstfwreset-in-mstflint-message.patch
 Url:		https://github.com/Mellanox/mstflint
 BuildRequires:	libstdc++-devel, zlib-devel, libibmad-devel, gcc-c++, gcc
@@ -29,11 +27,9 @@ for network adapters based on Mellanox Technologies chips.
 
 %prep
 %setup -q
-%patch1 -p1
 %patch2 -p1
 %patch3 -p1
 %patch4 -p1
-%patch5 -p1
 %patch6 -p1
 find . -type f -iname '*.[ch]' -exec chmod a-x '{}' ';'
 find . -type f -iname '*.cpp' -exec chmod a-x '{}' ';'
@@ -71,6 +67,10 @@ find %{buildroot} -type f -name  pci_device.py -exec chmod -v a+x '{}' ';'
 %{_mandir}/man1/*
 
 %changelog
+* Thu Jun 13 2019 Honggang Li <honli@redhat.com> - 4.12.0-1
+- Rebase to latest upstream release v4.12.0-1
+- Resolves: bz1683083
+
 * Fri Feb  1 2019 Honggang Li <honli@redhat.com> - 4.11.0-2
 - Rebase to latest upstream release v4.11.0-2
 - Resolves: bz1634777

@@ -1,8 +1,8 @@
 diff --git a/flint/subcommands.cpp b/flint/subcommands.cpp
-index 8c85e55..0822e8b 100644
+index 9dd3afd..076879a 100755
 --- a/flint/subcommands.cpp
 +++ b/flint/subcommands.cpp
-@@ -2997,7 +2997,7 @@ FlintStatus SgSubCommand::sgFs2()
+@@ -3103,7 +3103,7 @@ FlintStatus SgSubCommand::sgFs2()
      return FLINT_SUCCESS;
  }
  
@@ -11,16 +11,3 @@ index 8c85e55..0822e8b 100644
  
  FlintStatus SgSubCommand::sgFs3()
  {
-diff --git a/mlxfwops/lib/flint_base.h b/mlxfwops/lib/flint_base.h
-index eb434dc..e851085 100644
---- a/mlxfwops/lib/flint_base.h
-+++ b/mlxfwops/lib/flint_base.h
-@@ -394,7 +394,7 @@ struct BOARD_ID {
- #define TLV_FORMAT_SECT    "TLVs format section"
- #define TRACER_HASH_SECT   "Tracer Hash section"
- #define REBOOT_REQUIRED_STR "To load new FW run reboot machine."
--#define REBOOT_OR_FWRESET_REQUIRED_STR "To load new FW run mlxfwreset or reboot machine."
-+#define REBOOT_OR_FWRESET_REQUIRED_STR "To load new FW run mstfwreset or reboot machine."
- #define numbel(x) (sizeof(x) / sizeof((x)[0]))
- 
- void report(const char *format, ...);
