@@ -3,10 +3,10 @@
 Name:		mstflint
 Summary:	Mellanox firmware burning tool
 Version:	4.13.3
-Release:	1%{?dist}
+Release:	2%{?dist}
 License:	GPLv2+ or BSD
 Group:		Applications/System
-Source: 	https://github.com/Mellanox/mstflint/releases/download/v4.13.3-1/mstflint-4.13.3-1.tar.gz
+Source: 	https://github.com/Mellanox/mstflint/releases/download/v4.13.3-2/mstflint-4.13.3-2.tar.gz
 Patch3: 	extend-buffer.patch
 Patch4: 	add-default-link-flags-for-shared-libraries.patch
 Patch6: 	replace-mlxfwreset-with-mstfwreset-in-mstflint-message.patch
@@ -56,6 +56,9 @@ find %{buildroot} -type f -name '*.a' -delete
 %{_mandir}/man1/*
 
 %changelog
+* Tue Jan 07 2020 Honggang Li <honli@redhat.com> - 4.13.3-2
+- Rebase mstflint to latest upstream release v4.13.3-2
+
 * Sun Jan 05 2020 Honggang Li <honli@redhat.com> - 4.13.3-1
 - Rebase mstflint to latest upstream release v4.13.3-1
 
