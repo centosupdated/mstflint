@@ -1,8 +1,8 @@
 diff --git a/flint/subcommands.cpp b/flint/subcommands.cpp
-index 3840579..3d2680b 100644
+index 9dd3afd..076879a 100755
 --- a/flint/subcommands.cpp
 +++ b/flint/subcommands.cpp
-@@ -3018,7 +3018,7 @@ FlintStatus SgSubCommand::sgFs2()
+@@ -3103,7 +3103,7 @@ FlintStatus SgSubCommand::sgFs2()
      return FLINT_SUCCESS;
  }
  

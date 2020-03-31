@@ -1,23 +1,27 @@
 %global __remake_config 1
+%{!?__python3: %global __python3 /usr/bin/python3}
+%global __python %{__python3}
 
 Name:		mstflint
 Summary:	Mellanox firmware burning tool
-Version:	4.11.0
-Release:	5%{?dist}
+Version:	4.13.3
+Release:	2%{?dist}
 License:	GPLv2+ or BSD
 Group:		Applications/System
-Source: 	https://github.com/Mellanox/mstflint/releases/download/v4.11.0-5/mstflint-4.11.0-5.tar.gz
+Source: 	https://github.com/Mellanox/mstflint/releases/download/v4.13.3-2/mstflint-4.13.3-2.tar.gz
 Patch3: 	extend-buffer.patch
 Patch4: 	add-default-link-flags-for-shared-libraries.patch
 Patch5: 	replace-mlxfwreset-with-mstfwreset-in-mstflint-message.patch
 Url:		https://github.com/Mellanox/mstflint
 BuildRequires:	libstdc++-devel, zlib-devel, libibmad-devel, gcc-c++, gcc
 BuildRequires:  libcurl-devel, boost-devel, libxml2-devel, openssl-devel
+BuildRequires:  python3
 %if %{__remake_config}
 BuildRequires:  libtool, autoconf, automake
 %endif
 Obsoletes:	openib-mstflint <= 1.4 openib-tvflash <= 0.9.2 tvflash <= 0.9.0
 ExcludeArch:	s390 s390x %{arm}
+Requires:       python3
 
 %description
 This package contains firmware update tool, vpd dump and register dump tools
@@ -55,6 +59,10 @@ find %{buildroot} -type f -name '*.a' -delete
 %{_mandir}/man1/*
 
 %changelog
+* Fri Jan 17 2020 Honggang Li <honli@redhat.com> - 4.13.3-2
+- Rebase to latest upstream release v4.13.3-2
+- Resolves: bz1788925
+
 * Thu May  2 2019 Honggang Li <honli@redhat.com> - 4.11.0-5
 - Rebase to latest upstream release v4.11.0-5
 - mstconfig support for prio_tag and ttl_wa
