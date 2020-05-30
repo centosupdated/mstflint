@@ -3,7 +3,7 @@
 Name:		mstflint
 Summary:	Mellanox firmware burning tool
 Version:	4.14.0
-Release:	1%{?dist}
+Release:	2%{?dist}
 License:	GPLv2+ or BSD
 Group:		Applications/System
 Source: 	https://github.com/Mellanox/mstflint/releases/download/v4.14.0-1/mstflint-4.14.0-1.tar.gz
@@ -58,6 +58,9 @@ find %{buildroot} -type f -name '*.a' -delete
 %{_mandir}/man1/*
 
 %changelog
+* Sat May 30 2020 Jonathan Wakely <jwakely@redhat.com> - 4.14.0-2
+- Rebuilt for Boost 1.73
+
 * Tue Mar 31 2020 Honggang Li <honli@redhat.com> - 4.14.0-1
 - Rebase mstflint to latest upstream release v4.14.0-1
 
