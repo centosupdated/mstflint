@@ -2,15 +2,16 @@
 
 Name:		mstflint
 Summary:	Mellanox firmware burning tool
-Version:	4.13.1
+Version:	4.14.0
 Release:	1%{?dist}
 License:	GPLv2+ or BSD
 Group:		Applications/System
-Source: 	https://github.com/Mellanox/mstflint/releases/download/v4.13.1-1/mstflint-4.13.1-1.tar.gz
+Source: 	https://github.com/Mellanox/mstflint/releases/download/v4.14.0-1/mstflint-4.14.0-1.tar.gz
 Patch2: 	0001-Fix-shebang-for-python-scripts.patch
 Patch3: 	extend-buffer.patch
 Patch4: 	add-default-link-flags-for-shared-libraries.patch
 Patch6: 	replace-mlxfwreset-with-mstfwreset-in-mstflint-message.patch
+Patch7: 	0001-Fix-a-format-security-compilation-defect.patch
 Url:		https://github.com/Mellanox/mstflint
 BuildRequires:	libstdc++-devel, zlib-devel, libibmad-devel, gcc-c++, gcc
 BuildRequires:  libcurl-devel, boost-devel, libxml2-devel, openssl-devel
@@ -31,6 +32,7 @@ for network adapters based on Mellanox Technologies chips.
 %patch3 -p1
 %patch4 -p1
 %patch6 -p1
+%patch7 -p1
 find . -type f -iname '*.[ch]' -exec chmod a-x '{}' ';'
 find . -type f -iname '*.cpp' -exec chmod a-x '{}' ';'
 
@@ -58,6 +60,14 @@ find %{buildroot} -type f -name '*.a' -delete
 %{_mandir}/man1/*
 
 %changelog
+* Thu Apr 16 2020 Honggang Li <honli@redhat.com> - 4.14.0-1
+- Rebase to latest upstream release v4.14.0-1
+- Resolves: bz1789386
+
+* Thu Jan 16 2020 Honggang Li <honli@redhat.com> - 4.13.3-2
+- Rebase to latest upstream release v4.13.3-2
+- Resolves: bz1788927
+
 * Wed Oct 30 2019 Honggang Li <honli@redhat.com> - 4.13.1-1
 - Rebase to latest upstream release v4.13.1-1
 - Resolves: bz1722258
