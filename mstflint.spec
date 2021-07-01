@@ -2,11 +2,11 @@
 
 Name:		mstflint
 Summary:	Mellanox firmware burning tool
-Version:	4.16.0
-Release:	3%{?dist}
+Version:	4.17.0
+Release:	1%{?dist}
 License:	GPLv2+ or BSD
 Group:		Applications/System
-Source: 	https://github.com/Mellanox/mstflint/releases/download/v4.16.0-1/mstflint-4.16.0-1.tar.gz
+Source: 	https://github.com/Mellanox/mstflint/releases/download/v4.17.0-1/mstflint-4.17.0-1.tar.gz
 Patch4: 	add-default-link-flags-for-shared-libraries.patch
 Patch6: 	replace-mlxfwreset-with-mstfwreset-in-mstflint-message.patch
 Url:		https://github.com/Mellanox/mstflint
@@ -25,7 +25,7 @@ This package contains firmware update tool, vpd dump and register dump tools
 for network adapters based on Mellanox Technologies chips.
 
 %prep
-%setup -q -n mstflint-4.16.0
+%setup -q -n mstflint-4.17.0
 %patch4 -p1
 %patch6 -p1
 find . -type f -iname '*.[ch]' -exec chmod a-x '{}' ';'
@@ -55,6 +55,10 @@ find %{buildroot} -type f -name '*.a' -delete
 %{_mandir}/man1/*
 
 %changelog
+* Thu Jul 01 2021 Honggang Li <honli@redhat.com> - 4.17.0-1
+- Rebase mstflint to latest upstream release v4.17.0-1
+- Resolves: rhbz#1858570
+
 * Wed Jun 16 2021 Mohan Boddu <mboddu@redhat.com> - 4.16.0-3
 - Rebuilt for RHEL 9 BETA for openssl 3.0
   Related: rhbz#1971065
