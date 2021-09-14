@@ -3,7 +3,7 @@
 Name:		mstflint
 Summary:	Mellanox firmware burning tool
 Version:	4.17.0
-Release:	2%{?dist}
+Release:	3%{?dist}
 License:	GPLv2+ or BSD
 Group:		Applications/System
 Source: 	https://github.com/Mellanox/mstflint/releases/download/v4.17.0-1/mstflint-4.17.0-1.tar.gz
@@ -55,6 +55,9 @@ find %{buildroot} -type f -name '*.a' -delete
 %{_mandir}/man1/*
 
 %changelog
+* Tue Sep 14 2021 Sahana Prasad <sahana@redhat.com> - 4.17.0-3
+- Rebuilt with OpenSSL 3.0.0
+
 * Thu Jul 22 2021 Fedora Release Engineering <releng@fedoraproject.org> - 4.17.0-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
 
