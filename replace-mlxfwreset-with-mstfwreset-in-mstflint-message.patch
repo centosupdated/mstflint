@@ -1,8 +1,8 @@
 diff --git a/flint/subcommands.cpp b/flint/subcommands.cpp
-index b47ff0a..d3a6561 100644
+index 420b82f..0a20bcd 100644
 --- a/flint/subcommands.cpp
 +++ b/flint/subcommands.cpp
-@@ -4626,7 +4626,7 @@ FlintStatus SgSubCommand::sgFs2()
+@@ -4484,7 +4484,7 @@ FlintStatus SgSubCommand::sgFs2()
      return FLINT_SUCCESS;
  }
  
@@ -12,11 +12,11 @@ index b47ff0a..d3a6561 100644
  FlintStatus SgSubCommand::sgFs3()
  {
 diff --git a/mlxfwops/lib/flint_base.h b/mlxfwops/lib/flint_base.h
-index 603d932..4dc12b8 100644
+index f3edc43..a85e43d 100644
 --- a/mlxfwops/lib/flint_base.h
 +++ b/mlxfwops/lib/flint_base.h
-@@ -388,7 +388,7 @@ struct BOARD_ID {
- #define TRACER_HASH_SECT   "Tracer Hash section"
+@@ -364,7 +364,7 @@ struct GPH {
+ 
  #define REBOOT_REQUIRED_STR "To load new FW run reboot machine."
  #ifndef MST_UL
 -#define REBOOT_OR_FWRESET_REQUIRED_STR "To load new FW run mlxfwreset or reboot machine."
