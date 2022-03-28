@@ -8,7 +8,7 @@
 Name:		mstflint
 Summary:	Mellanox firmware burning tool
 Version:	4.19.0
-Release:	0.1%{?dist}
+Release:	0.2%{?dist}
 License:	GPLv2+ or BSD
 Group:		Applications/System
 Source: 	%{forgesource}
