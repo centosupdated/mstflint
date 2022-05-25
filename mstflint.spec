@@ -1,21 +1,18 @@
 %global __remake_config 1
 
-%global forgeurl https://github.com/Mellanox/mstflint
-%global commit 2b022989e5f22875284f3fbaccf67361ef5a848d
-%global shortcommit %(c=%{commit}; echo ${c:0:7})
-%forgemeta
-
 Name:		mstflint
 Summary:	Mellanox firmware burning tool
-Version:	4.19.0
-Release:	0.3%{?dist}
+Version:	4.20.0
+Release:	1%{?dist}
 License:	GPLv2+ or BSD
+Url:		https://github.com/Mellanox/%{name}
+Source0: 	https://github.com/Mellanox/%{name}/releases/download/v%{version}-1/%{name}-%{version}-1.tar.gz
 Group:		Applications/System
-Source: 	%{forgesource}
-Patch4: 	add-default-link-flags-for-shared-libraries.patch
+
+Patch4:	add-default-link-flags-for-shared-libraries.patch
 Patch6: 	replace-mlxfwreset-with-mstfwreset-in-mstflint-message.patch
-Url:		%{forgeurl}
-BuildRequires: make
+
+BuildRequires:	make
 BuildRequires:	libstdc++-devel, zlib-devel, libibmad-devel, gcc-c++, gcc
 BuildRequires:  libcurl-devel, boost-devel, libxml2-devel, openssl-devel
 %if %{__remake_config}
@@ -30,17 +27,19 @@ This package contains firmware update tool, vpd dump and register dump tools
 for network adapters based on Mellanox Technologies chips.
 
 %prep
-%forgeautosetup -p1
+%setup -q -n %{name}-%{version}
+
+%patch4 -p1
+%patch6 -p1
+
 find . -type f -iname '*.[ch]' -exec chmod a-x '{}' ';'
 find . -type f -iname '*.cpp' -exec chmod a-x '{}' ';'
 
 %build
 %if %{__remake_config}
-# gitversion.sh called from autogen.sh will fail. Just do its work here:
-printf '#define TOOLS_GIT_SHA "%s"\n' %{shortcommit} > common/gitversion.h
 ./autogen.sh
 %endif
-%configure TOOLS_GIT_SHA=%{shortcommit} --enable-fw-mgr
+%configure --enable-fw-mgr
 %make_build
 
 %install
@@ -60,6 +59,9 @@ find %{buildroot} -type f -name '*.a' -delete
 %{_mandir}/man1/*
 
 %changelog
+* Wed May 25 2022 Izabela Bakollari <izabela.bakollari@gmail.com> - 4.20.0-1
+- Update to upstream release 4.20.0
+
 * Mon Mar 28 2022 Michal Schmidt <mschmidt@redhat.com> - 4.19.0-0.3
 - Rebase to the almost released 4.19.0
 
