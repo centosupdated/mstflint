@@ -2,7 +2,7 @@
 
 Name:		mstflint
 Summary:	Mellanox firmware burning tool
-Version:	4.21.0
+Version:	4.23.0
 Release:	1%{?dist}
 License:	GPLv2+ or BSD
 Url:		https://github.com/Mellanox/%{name}
@@ -59,6 +59,9 @@ find %{buildroot} -type f -name '*.a' -delete
 %{_mandir}/man1/*
 
 %changelog
+* Thu Feb 02 2023 Kamal Heib <kheib@redhat.com> - 4.23.0-1
+- Update to upstream release 4.23.0
+
 * Wed Aug 03 2022 Michal Schmidt <mschmidt@redhat.com> - 4.21.0-1
 - Update to upstream release 4.21.0
 
