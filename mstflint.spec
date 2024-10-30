@@ -2,7 +2,7 @@
 
 Name:		mstflint
 Summary:	Mellanox firmware burning tool
-Version:	4.26.0
+Version:	4.29.0
 Release:	%autorelease
 # COPYING says the license is your choice of OpenIB.org BSD or GPLv2.
 # kernel/Makefile has the 3-clause BSD.
@@ -15,7 +15,6 @@ Group:		Applications/System
 
 Patch1:		0001-Fix-bind-now-test.patch
 Patch4: 	add-default-link-flags-for-shared-libraries.patch
-Patch6: 	replace-mlxfwreset-with-mstfwreset-in-mstflint-message.patch
 
 BuildRequires:	make
 BuildRequires:	libstdc++-devel, zlib-devel, libibmad-devel, gcc-c++, gcc
@@ -35,9 +34,8 @@ for network adapters based on Mellanox Technologies chips.
 %prep
 %setup -q -n %{name}-%{version}
 
-%patch1 -p1
-%patch4 -p1
-%patch6 -p1
+%patch -P1 -p1
+%patch -P4 -p1
 
 find . -type f -iname '*.[ch]' -exec chmod a-x '{}' ';'
 find . -type f -iname '*.cpp' -exec chmod a-x '{}' ';'
@@ -54,7 +52,7 @@ find . -type f -iname '*.cpp' -exec chmod a-x '{}' ';'
 # Remove the devel files that we don't ship
 rm -fr %{buildroot}%{_includedir}
 find %{buildroot} -type f -name '*.la' -delete
-find %{buildroot} -type f -name '*.a' -delete
+find %{buildroot} -type f,l -name '*.a' -delete
 
 # Mark these shared libs executable for find-debuginfo.sh to find them.
 # https://docs.fedoraproject.org/en-US/packaging-guidelines/Debuginfo/
