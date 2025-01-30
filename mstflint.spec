@@ -15,6 +15,7 @@ Group:		Applications/System
 
 Patch1:		0001-Fix-bind-now-test.patch
 Patch4: 	add-default-link-flags-for-shared-libraries.patch
+Patch5:		https://github.com/Mellanox/mstflint/commit/963895584a99f3fc8a506a6ab65b9a0ffad6477c.patch#/flock.patch
 
 BuildRequires:	make
 BuildRequires:	libstdc++-devel, zlib-devel, libibmad-devel, gcc-c++, gcc
@@ -36,6 +37,7 @@ for network adapters based on Mellanox Technologies chips.
 
 %patch -P1 -p1
 %patch -P4 -p1
+%patch -P5 -p1
 
 find . -type f -iname '*.[ch]' -exec chmod a-x '{}' ';'
 find . -type f -iname '*.cpp' -exec chmod a-x '{}' ';'
