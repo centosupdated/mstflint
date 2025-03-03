@@ -19,7 +19,7 @@ Patch5:		https://github.com/Mellanox/mstflint/commit/963895584a99f3fc8a506a6ab65
 
 BuildRequires:	make
 BuildRequires:	libstdc++-devel, zlib-devel, libibmad-devel, gcc-c++, gcc
-BuildRequires:  libcurl-devel, boost-devel, libxml2-devel, openssl-devel
+BuildRequires:  libcurl-devel, boost-devel, libxml2-devel, openssl-devel, openssl-devel-engine
 BuildRequires:  expat-devel
 %if %{__remake_config}
 BuildRequires:  libtool, autoconf, automake
@@ -46,7 +46,7 @@ find . -type f -iname '*.cpp' -exec chmod a-x '{}' ';'
 %if %{__remake_config}
 ./autogen.sh
 %endif
-%configure --enable-adb-generic-tools --disable-openssl
+%configure --enable-adb-generic-tools --enable-fw-mgr
 %make_build
 
 %install
@@ -63,6 +63,8 @@ chmod +x %{buildroot}/%{_libdir}/mstflint/sdk/*.so
 
 %files
 %doc README
+%{_sysconfdir}/mstflint/ca-bundle.crt
+
 %_bindir/*
 %{_libdir}/mstflint
 
